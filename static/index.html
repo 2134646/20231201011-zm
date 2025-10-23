@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人首页 - 周敏</title>
+    <!-- 导入 Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义 CSS -->
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        .section-title {
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        .skill-bar {
+            height: 10px;
+            border-radius: 5px;
+            background: #e9ecef;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 1s ease-in-out;
+        }
+        .timeline-item {
+            padding: 20px 0;
+            border-left: 3px solid #667eea;
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 25px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+        }
+        .timeline-item:last-child {
+            border-left-color: #e9ecef;
+        }
+        .timeline-item:last-child::before {
+            background: #e9ecef;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 0;
+        }
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: #667eea;
+        }
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .profile-img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold text-primary" href="#">周敏</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">关于我</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">技能</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">教育经历</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">联系方式</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 个人介绍部分 -->
+    <section class="hero-section">
+        <div class="container">
+            <img src="https://picsum.photos/400" alt="周敏" class="profile-img mb-4">
+            <h1 class="display-3 mb-2">周敏</h1>
+            <p class="lead mb-4">学号：20231201011</p>
+            <p class="fs-5 max-w-2xl mx-auto">热爱医学信息与技术，致力于将信息技术应用于医疗健康领域的2023级学生</p>
+            <div class="mt-6">
+                <a href="#contact" class="btn btn-light btn-lg me-3">联系我</a>
+                <a href="#about" class="btn btn-outline-light btn-lg">了解更多</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container">
+            <h2 class="section-title text-center display-4">关于我</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card p-6">
+                        <div class="card-body">
+                            <h3 class="card-title text-primary mb-4">基本信息</h3>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>姓名：</strong>周敏</p>
+                                    <p class="mb-2"><strong>学号：</strong>20231201011</p>
+                                    <p class="mb-2"><strong>专业：</strong>2023医学信息工程</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2"><strong>年级：</strong>2023级</p>
+                                    <p class="mb-2"><strong>邮箱：</strong>2134646190@qq.com</p>
+                                    <p class="mb-2"><strong>电话：</strong>18212056043</p>
+                                </div>
+                            </div>
+                            <h3 class="card-title text-primary mb-4">个人简介</h3>
+                            <p class="text-muted">
+                                我是一名2023级医学信息工程专业的学生，对医学信息系统开发和数据分析有着浓厚的兴趣。
+                                我始终保持着学习新技术的热情，善于团队合作，具有良好的沟通能力和解决问题的能力。
+                                在学习过程中，我积极参与各种实践项目，不断提升自己的专业技能和实践经验，致力于将信息技术应用于医疗健康领域。
+                            </p>
+                            <h3 class="card-title text-primary mb-4 mt-6">兴趣爱好</h3>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary">编程</span>
+                                <span class="badge bg-primary">阅读</span>
+                                <span class="badge bg-primary">摄影</span>
+                                <span class="badge bg-primary">音乐</span>
+                                <span class="badge bg-primary">运动</span>
+                                <span class="badge bg-primary">旅行</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能部分 -->
+    <section id="skills" class="py-16 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center display-4">专业技能</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-8">
+                    <div class="card h-100">
+                        <div class="card-header">编程语言</div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Python</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Java</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>C++</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>JavaScript</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-8">
+                    <div class="card h-100">
+                        <div class="card-header">Web开发</div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>HTML/CSS</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Django</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>React</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>MySQL</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育经历 -->
+    <section id="education" class="py-16 bg-white">
+        <div class="container">
+            <h2 class="section-title text-center display-4">教育经历</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline-item">
+                        <h3 class="text-primary">本科 - 医学信息工程</h3>
+                        <p class="text-muted">某重点大学 | 2023年9月至今</p>
+                        <p>主修课程：医学信息学、数据结构、算法分析、计算机网络、操作系统、数据库原理、医学统计学等</p>
+                        <p>GPA：3.8/4.0 | 专业排名：前10%</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="text-primary">高中</h3>
+                        <p class="text-muted">某某中学 | 2020年9月 - 2023年6月</p>
+                        <p>理科重点班 | 高考成绩：650分</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-16 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center display-4">联系方式</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-4">
+                                    <i class="bi bi-person-circle text-primary fs-2 me-3"></i>
+                                    <strong>姓名：</strong>周敏
+                                </li>
+                                <li class="mb-4">
+                                    <i class="bi bi-book text-primary fs-2 me-3"></i>
+                                    <strong>学号：</strong>20231201011
+                                </li>
+                                <li class="mb-4">
+                                    <i class="bi bi-bookmark text-primary fs-2 me-3"></i>
+                                    <strong>专业：</strong>2023医学信息工程
+                                </li>
+                                <li class="mb-4">
+                                    <i class="bi bi-calendar text-primary fs-2 me-3"></i>
+                                    <strong>年级：</strong>2023级
+                                </li>
+                                <li class="mb-4">
+                                    <i class="bi bi-envelope text-primary fs-2 me-3"></i>
+                                    <strong>邮箱：</strong>2134646190@qq.com
+                                </li>
+                                <li class="mb-4">
+                                    <i class="bi bi-phone text-primary fs-2 me-3"></i>
+                                    <strong>电话：</strong>18212056043
+                                </li>
+                                <li>
+                                    <i class="bi bi-map-marker text-primary fs-2 me-3"></i>
+                                    <strong>地址：</strong>某某大学医学信息工程学院
+                                </li>
+                            </ul>
+                            <div class="social-links mt-6">
+                                <a href="#" title="微信"><i class="bi bi-weixin"></i></a>
+                                <a href="#" title="微博"><i class="bi bi-weibo"></i></a>
+                                <a href="#" title="GitHub"><i class="bi bi-github"></i></a>
+                                <a href="#" title="知乎"><i class="bi bi-chat-dots"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-2">© 2024 周敏的个人首页</p>
+            <p class="text-sm text-gray-400">学号：20231201011</p>
+        </div>
+    </footer>
+
+    <!-- 导入 Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 导入 Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- 页面滚动动画 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 技能条动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll('.skill-progress');
+                        skillBars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

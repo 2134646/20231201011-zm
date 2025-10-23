@@ -1,0 +1,62 @@
+# Django #
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Python #
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# venv #
+venv/
+env/
+ENV/
+.env
+
+# Windows #
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+
+# OS X #
+.DS_Store
+
+# Static files #
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# Editor directories and files #
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Tests #
+.coverage
+htmlcov/
+.tox/
+.nox/
+pytest-results/
+
+# Build #
+dist/
+build/
+*.egg
+*.egg-info/
+
+# Documentation #
+build/
+.sphinx-doctrees/

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客前端 - React应用</title>
+    <!-- 导入 Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 导入 React 和 ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- 导入 axios 用于API请求 -->
+    <script src="https://unpkg.com/axios@1.6.2/dist/axios.min.js"></script>
+    <!-- 导入 Babel 用于编译 JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .blog-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .article-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .article-title {
+            color: #495057;
+            transition: color 0.3s ease;
+        }
+        .article-card:hover .article-title {
+            color: #667eea;
+        }
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            padding: 20px;
+            background-color: #f8d7da;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .article-detail {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .article-meta {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .back-button {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // 博客应用主组件
+        function BlogApp() {
+            const [articles, setArticles] = React.useState([]);
+            const [selectedArticle, setSelectedArticle] = React.useState(null);
+            const [loading, setLoading] = React.useState(true);
+            const [error, setError] = React.useState(null);
+            const [searchTerm, setSearchTerm] = React.useState('');
+
+            // 获取文章列表
+            React.useEffect(() => {
+                fetchArticles();
+            }, []);
+
+            const fetchArticles = async () => {
+                try {
+                    setLoading(true);
+                    setError(null);
+                    // 由于环境限制，直接使用模拟数据
+                    const mockArticles = [
+                        {
+                            id: 1,
+                            title: 'React入门教程',
+                            content: '这是一篇关于React入门的教程文章，包含了基础知识和实例代码。React是一个用于构建用户界面的JavaScript库，由Facebook开发。\n\n在本文中，我们将学习：\n1. React的核心概念\n2. JSX语法\n3. 组件和Props\n4. 状态管理\n5. 事件处理',
+                            author: '张三',
+                            status: 'published',
+                            created_at: '2023-01-15T10:30:00Z',
+                            updated_at: '2023-01-15T10:30:00Z'
+                        },
+                        {
+                            id: 2,
+                            title: 'Django REST Framework使用指南',
+                            content: '本文详细介绍了如何使用Django REST Framework构建RESTful API。包括序列化器、视图集、路由等核心概念。\n\nDRF提供了强大的功能，可以帮助开发者快速构建高质量的Web API。通过本文的学习，你将能够：\n- 创建序列化器来转换数据\n- 使用视图集简化API开发\n- 配置权限和认证',
+                            author: '李四',
+                            status: 'published',
+                            created_at: '2023-01-10T14:20:00Z',
+                            updated_at: '2023-01-10T14:20:00Z'
+                        },
+                        {
+                            id: 3,
+                            title: '前端性能优化技巧',
+                            content: '在这篇文章中，我们将分享一些实用的前端性能优化技巧，帮助你构建更快、更流畅的Web应用。\n\n主要内容包括：\n- 资源压缩和合并\n- 懒加载技术\n- 缓存策略\n- 代码分割\n- 图片优化',
+                            author: '王五',
+                            status: 'published',
+                            created_at: '2023-01-05T09:15:00Z',
+                            updated_at: '2023-01-05T09:15:00Z'
+                        }
+                    ];
+                    setArticles(mockArticles);
+                    
+                    // 尝试获取真实API数据（如果可用）
+                    try {
+                        const response = await axios.get('http://127.0.0.1:8000/api/articles/');
+                        // 确保是数组
+                        if (Array.isArray(response.data)) {
+                            setArticles(response.data);
+                        } else if (response.data.results) {
+                            // 处理分页响应
+                            setArticles(response.data.results);
+                        }
+                        setError(null); // 如果API成功，清除错误信息
+                    } catch (apiErr) {
+                        console.log('使用模拟数据，API暂时不可用:', apiErr.message);
+                    }
+                } catch (err) {
+                    console.error('错误:', err);
+                    setError('无法加载文章数据');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            // 获取单个文章详情
+            const fetchArticleDetail = async (id) => {
+                try {
+                    setLoading(true);
+                    setError(null);
+                    const response = await axios.get(`http://127.0.0.1:8000/api/articles/${id}/`);
+                    setSelectedArticle(response.data);
+                } catch (err) {
+                    console.error('获取文章详情失败:', err);
+                    setError('无法获取文章详情');
+                    // 从已有的文章列表中查找
+                    const article = articles.find(a => a.id === id);
+                    if (article) {
+                        setSelectedArticle(article);
+                    }
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            // 返回文章列表
+            const goBackToList = () => {
+                setSelectedArticle(null);
+            };
+
+            // 过滤文章，确保articles是数组
+            const filteredArticles = Array.isArray(articles) ? articles.filter(article =>
+                article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                article.content.toLowerCase().includes(searchTerm.toLowerCase())
+            ) : [];
+
+            // 渲染文章详情页
+            if (selectedArticle) {
+                return (
+                    <div className="container mt-4">
+                        <button className="btn btn-primary back-button" onClick={goBackToList}>
+                            &larr; 返回列表
+                        </button>
+                        {loading ? (
+                            <div className="loading">
+                                <div className="spinner"></div>
+                            </div>
+                        ) : error ? (
+                            <div className="error-message">{error}</div>
+                        ) : (
+                            <div className="article-detail">
+                                <h1 className="mb-3">{selectedArticle.title}</h1>
+                                <div className="article-meta">
+                                    <span className="mr-3">作者: {selectedArticle.author}</span>
+                                    <span className="mr-3">状态: {selectedArticle.status === 'published' ? '已发布' : '草稿'}</span>
+                                    <span>创建时间: {new Date(selectedArticle.created_at).toLocaleString()}</span>
+                                </div>
+                                <div className="mt-4">
+                                    {selectedArticle.content.split('\n').map((paragraph, index) => (
+                                        <p key={index} className="mb-3">{paragraph}</p>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                );
+            }
+
+            // 渲染文章列表页
+            return (
+                <>
+                    <header className="blog-header">
+                        <div className="container">
+                            <h1 className="display-4">我的博客</h1>
+                            <p className="lead">欢迎来到我的个人博客平台</p>
+                        </div>
+                    </header>
+                    
+                    <div className="container mt-5">
+                        <div className="mb-4">
+                            <div className="input-group">
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="搜索文章..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                />
+                                <div className="input-group-append">
+                                    <button className="btn btn-primary" type="button">
+                                        搜索
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {error && <div className="error-message">{error}</div>}
+                        {loading ? (
+                            <div className="loading">
+                                <div className="spinner"></div>
+                            </div>
+                        ) : (
+                            <div className="row">
+                                {filteredArticles.length > 0 ? (
+                                    filteredArticles.map(article => (
+                                        <div className="col-md-4 mb-4" key={article.id}>
+                                            <div className="card article-card h-100">
+                                                <div className="card-body">
+                                                    <h5 className="card-title article-title">{article.title}</h5>
+                                                    <p className="card-text text-muted mb-3">
+                                                        {article.content.substring(0, 100)}...
+                                                    </p>
+                                                    <div className="d-flex justify-content-between">
+                                                        <small className="text-muted">{article.author}</small>
+                                                        <small className="text-muted">
+                                                            {new Date(article.created_at).toLocaleDateString()}
+                                                        </small>
+                                                    </div>
+                                                    <button
+                                                        className="btn btn-primary mt-3 w-100"
+                                                        onClick={() => fetchArticleDetail(article.id)}
+                                                    >
+                                                        阅读全文
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="col-12 text-center py-5">
+                                        <p className="text-muted">没有找到匹配的文章</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </>
+            );
+        }
+
+        // 渲染应用
+        ReactDOM.createRoot(document.getElementById('root')).render(
+            <React.StrictMode>
+                <BlogApp />
+            </React.StrictMode>
+        );
+    </script>
+
+    <!-- 导入 Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
